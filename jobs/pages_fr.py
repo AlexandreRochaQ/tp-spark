@@ -6,8 +6,8 @@ from pyspark import SparkContext
 jour = sys.argv[1]
 chemin = f"/work/data/pageviews/{jour}/"
 
-# Le master est donné par spark-submit (--master spark://spark-master:7077)
-sc = SparkContext(appName=f"pages_fr_{jour}")
+# On se connecte au master du cluster (pas de mode local)
+sc = SparkContext(master="spark://spark-master:7077", appName=f"pages_fr_{jour}")
 sc.setLogLevel("WARN")
 
 
