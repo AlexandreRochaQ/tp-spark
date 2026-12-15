@@ -1,0 +1,12 @@
+work/checkpoints/*
+!work/checkpoints/.gitkeep
+work/logs/*
+!work/logs/.gitkeep
+.ipynb_checkpoints/
+__pycache__/
+work/output/
+*.pyc
+
+# Fichiers Windows et énoncé du prof
+desktop.ini
+*.pdf
