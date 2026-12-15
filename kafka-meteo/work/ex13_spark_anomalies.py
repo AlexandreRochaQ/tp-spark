@@ -1,19 +1,10 @@
-"""Exercice 13 : détection d'anomalies climatiques, Batch vs Speed (Spark Streaming).
+# Exercice 13 : temps réel (weather_transformed) vs profils de l'ex 12, jointure sur pays/ville/mois
+# - |temp - temp_mean| > 5 °C              -> heat_wave / cold_wave
+# - vent > wind_mean + 2 * wind_std        -> wind_storm
+# - alerte alors que proba du mois < 5 %   -> unexpected_alert
+# -> topic weather_anomalies + HDFS .../anomalies/{year}/{month}/anomalies.json
+# spark-submit ex13_spark_anomalies.py
 
-Speed layer : mesures temps réel du topic weather_transformed.
-Batch layer : profils saisonniers enrichis de HDFS (exercice 12).
-Jointure sur la clé {country, city, month}, puis 3 règles :
-  - température : |temp_realtime - temp_mean| > 5 °C        -> heat_wave / cold_wave
-  - vent        : windspeed > wind_mean + 2 * wind_std       -> wind_storm
-  - alertes     : alerte level_1/2 alors que la probabilité
-                  historique d'alerte du mois est < 5 %       -> unexpected_alert
-
-Les anomalies sont :
-  - publiées dans le topic Kafka weather_anomalies
-  - sauvegardées dans HDFS : /hdfs-data/{country}/{city}/anomalies/{year}/{month}/anomalies.json
-
-Usage : spark-submit ex13_spark_anomalies.py
-"""
 import json
 
 from pyspark.sql import functions as F
@@ -30,7 +21,7 @@ ALERT_PROBABILITY_MIN = 0.05  # en dessous, une alerte est jugée inhabituelle
 
 spark = get_spark("ex13_anomalies")
 
-# ---------- Batch : profils saisonniers (on garde la version la plus récente de chaque ville) ----------
+# Batch : profils saisonniers (on garde la version la plus récente de chaque ville)
 profiles = spark.read.json(f"{HDFS_URI}/hdfs-data/*/*/seasonal_profile_enriched/*/profile.json")
 latest_year = profiles.groupBy("country", "city").agg(F.max("profile_year").alias("profile_year"))
 reference = (
@@ -38,13 +29,13 @@ reference = (
     .select("country", "city", "month", "temp_mean", "wind_mean", "wind_std", "alert_probability")
 )
 
-# ---------- Speed : flux temps réel ----------
+# Speed : flux temps réel
 realtime = (
     read_kafka_json(spark, "weather_transformed", WEATHER_TRANSFORMED_SCHEMA)
     .withColumn("month", F.month("event_time"))
 )
 
-# ---------- Jointure Batch vs Speed ----------
+# Jointure Batch vs Speed
 joined = realtime.join(reference, ["country", "city", "month"])
 
 
@@ -87,7 +78,7 @@ alert_anomalies = anomaly(
 anomalies = temperature_anomalies.unionByName(wind_anomalies).unionByName(alert_anomalies)
 
 
-# ---------- Publication : Kafka + HDFS à chaque micro-batch ----------
+# Publication : Kafka + HDFS à chaque micro-batch
 def publish(batch_df, batch_id):
     rows = [json.loads(line) for line in batch_df.toJSON().collect()]
     if not rows:
@@ -125,3 +116,9 @@ query = (
 
 print("Détection d'anomalies démarrée (Ctrl+C pour arrêter)")
 query.awaitTermination()
+
+""" résultats :
+    
+    Détection d'anomalies démarrée (Ctrl+C pour arrêter)
+26/12/15 11:42:25 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+ """

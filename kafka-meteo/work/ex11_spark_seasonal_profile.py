@@ -1,14 +1,7 @@
-"""Exercice 11 : climatologie urbaine, profil saisonnier par mois (Spark batch).
+# Exercice 11 : profil par ville et par mois (temp et vent moyens, probabilité d'alerte)
+# -> HDFS .../seasonal_profile/profile.json
+# spark-submit ex11_spark_seasonal_profile.py
 
-Pour chaque ville et chaque mois (1 à 12), sur les 10 ans de données horaires :
-  - température moyenne
-  - vitesse moyenne du vent
-  - probabilité d'alerte (part des heures en level_1 ou level_2), vent, chaleur et globale
-
-Résultat dans HDFS : /hdfs-data/{country}/{city}/seasonal_profile/profile.json
-
-Usage : spark-submit ex11_spark_seasonal_profile.py
-"""
 import json
 
 from pyspark.sql import functions as F
@@ -51,3 +44,37 @@ for country, city in cities:
     print("Sauvegardé :", path)
 
 spark.stop()
+
+""" résultats : 
+    
+    +-------+------+-----+---------+---------+----------------------+----------------------+-----------------+
+|country|city  |month|temp_mean|wind_mean|wind_alert_probability|heat_alert_probability|alert_probability|
++-------+------+-----+---------+---------+----------------------+----------------------+-----------------+
+|France |Paris |1    |4.55     |3.87     |0.0083                |0.0                   |0.0083           |
+|France |Paris |2    |6.33     |4.08     |0.013                 |0.0                   |0.013            |
+|France |Paris |3    |8.41     |3.8      |0.0054                |0.0                   |0.0054           |
+|France |Paris |4    |11.31    |3.3      |0.0018                |0.0043                |0.0061           |
+|France |Paris |5    |14.92    |3.2      |1.0E-4                |0.0378                |0.0379           |
+|France |Paris |6    |19.49    |2.99     |0.0013                |0.1556                |0.1568           |
+|France |Paris |7    |20.99    |3.09     |0.0                   |0.1927                |0.1927           |
+|France |Paris |8    |20.59    |2.91     |0.0011                |0.1778                |0.1788           |
+|France |Paris |9    |17.16    |3.08     |8.0E-4                |0.0608                |0.0617           |
+|France |Paris |10   |13.32    |3.58     |0.0026                |0.0036                |0.0062           |
+|France |Paris |11   |8.1      |3.61     |0.0031                |0.0                   |0.0031           |
+|France |Paris |12   |5.97     |3.92     |0.0061                |0.0                   |0.0061           |
+|Spain  |Madrid|1    |5.28     |2.75     |0.0011                |0.0                   |0.0011           |
+|Spain  |Madrid|2    |8.11     |2.79     |0.0024                |0.0                   |0.0024           |
+|Spain  |Madrid|3    |10.28    |3.35     |0.0047                |0.0028                |0.0075           |
+|Spain  |Madrid|4    |13.83    |2.92     |1.0E-4                |0.0361                |0.0363           |
+|Spain  |Madrid|5    |18.34    |2.99     |5.0E-4                |0.1593                |0.1598           |
+|Spain  |Madrid|6    |23.99    |2.94     |3.0E-4                |0.4258                |0.426            |
+|Spain  |Madrid|7    |27.77    |3.05     |0.0                   |0.6551                |0.6551           |
+|Spain  |Madrid|8    |27.25    |2.77     |0.0                   |0.6223                |0.6223           |
+|Spain  |Madrid|9    |21.34    |2.59     |4.0E-4                |0.2607                |0.2611           |
+|Spain  |Madrid|10   |16.21    |2.6      |0.0012                |0.0632                |0.0644           |
+|Spain  |Madrid|11   |9.81     |2.81     |0.001                 |0.0                   |0.001            |
+|Spain  |Madrid|12   |6.68     |2.5      |0.0032                |0.0                   |0.0032           |
++-------+------+-----+---------+---------+----------------------+----------------------+-----------------+
+
+Sauvegardé : /hdfs-data/France/Paris/seasonal_profile/profile.json
+Sauvegardé : /hdfs-data/Spain/Madrid/seasonal_profile/profile.json """

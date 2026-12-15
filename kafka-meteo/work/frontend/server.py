@@ -1,12 +1,6 @@
-"""Exercice 13 (bis) : frontend global de visualisation météo.
+# Frontend : sert index.html et une API JSON qui lit les données dans HDFS
+# Depuis work : python frontend/server.py puis http://localhost:8050
 
-Petit serveur web (bibliothèque standard Python) qui :
-  - sert la page index.html (graphiques avec Chart.js)
-  - expose une API JSON qui lit les données des exercices précédents dans HDFS
-
-Usage (depuis le dossier work) : python frontend/server.py
-Puis ouvrir http://localhost:8050
-"""
 import json
 import os
 import sys
@@ -15,7 +9,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # pour importer common
-from common import HDFS_ROOT, city_dir, hdfs_client, read_json_lines  # noqa: E402
+from common import HDFS_ROOT, city_dir, hdfs_client, read_json_lines
 
 PORT = 8050
 STATIC_DIR = os.path.dirname(os.path.abspath(__file__))

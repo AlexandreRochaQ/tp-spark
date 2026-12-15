@@ -1,16 +1,7 @@
-"""Exercice 10 : records climatiques locaux (Spark batch sur HDFS).
+# Exercice 10 : records par ville (jour le plus chaud/froid, plus forte rafale, mois le plus pluvieux)
+# -> topic weather_records + HDFS .../weather_records/records.json
+# spark-submit ex10_spark_records.py
 
-Pour chaque ville, à partir des 10 ans de données de l'exercice 9 :
-  - le jour le plus chaud et le jour le plus froid
-  - la rafale de vent la plus forte
-  - la période (le mois) la plus pluvieuse
-
-Les records sont :
-  - envoyés dans le topic Kafka weather_records
-  - sauvegardés dans HDFS : /hdfs-data/{country}/{city}/weather_records/records.json
-
-Usage : spark-submit ex10_spark_records.py
-"""
 import json
 
 from pyspark.sql import functions as F
@@ -70,3 +61,17 @@ for line in records.toJSON().collect():
     print("Sauvegardé :", path)
 
 spark.stop()
+
+""" résultats : 
+    
+    +-------+------+------------+-----------+------------+-----------+-----------+-------------------+-----------------+--------------+
+|country|city  |hottest_temp|hottest_day|coldest_temp|coldest_day|max_gust_ms|max_gust_time      |rainiest_month_mm|rainiest_month|
++-------+------+------------+-----------+------------+-----------+-----------+-------------------+-----------------+--------------+
+|Spain  |Madrid|41.5        |2021-08-13 |-11.1       |2021-01-14 |26.2       |2019-12-20 02:00:00|238.0            |2025-03       |
+|France |Paris |40.7        |2019-07-25 |-10.2       |2018-02-08 |28.8       |2018-01-03 04:00:00|162.8            |2025-07       |
++-------+------+------------+-----------+------------+-----------+-----------+-------------------+-----------------+--------------+
+
+Records envoyés dans le topic 'weather_records'
+Sauvegardé : /hdfs-data/Spain/Madrid/weather_records/records.json
+Sauvegardé : /hdfs-data/France/Paris/weather_records/records.json
+ """

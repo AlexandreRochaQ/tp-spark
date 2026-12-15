@@ -1,7 +1,6 @@
-"""Exercice 1 : création du topic weather_stream et envoi d'un message statique.
+# Exercice 1 : création du topic weather_stream + envoi d'un message
+# python ex01_hello_kafka.py
 
-Usage : python ex01_hello_kafka.py
-"""
 from kafka.admin import KafkaAdminClient, NewTopic
 from kafka.errors import TopicAlreadyExistsError
 
@@ -24,3 +23,6 @@ message = {"msg": "Hello Kafka"}
 producer.send(TOPIC, value=message)
 producer.flush()
 print(f"Message envoyé dans '{TOPIC}' : {message}")
+
+""" résultats :
+Message envoyé dans 'weather_stream' : {'msg': 'Hello Kafka'} """

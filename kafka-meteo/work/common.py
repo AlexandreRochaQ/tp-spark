@@ -1,4 +1,5 @@
-"""Fonctions et paramètres partagés par les scripts du TP (Kafka, HDFS, Open-Meteo)."""
+# Fonctions communes (Kafka, HDFS, Open-Meteo)
+
 import json
 import os
 
@@ -16,7 +17,7 @@ FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
 ARCHIVE_URL = "https://archive-api.open-meteo.com/v1/archive"
 
 
-# ---------- Kafka ----------
+# Kafka
 
 def create_producer():
     """Producteur Kafka qui envoie des dictionnaires Python en JSON."""
@@ -46,7 +47,7 @@ def decode_message(raw_bytes):
         return text  # message non JSON : on le garde tel quel
 
 
-# ---------- Open-Meteo ----------
+# Open-Meteo
 
 def geocode(city, country):
     """Retourne {city, country, latitude, longitude} pour une ville et un pays."""
@@ -66,7 +67,7 @@ def geocode(city, country):
     raise ValueError(f"Ville introuvable : {city} ({country})")
 
 
-# ---------- HDFS ----------
+# HDFS
 
 def hdfs_client():
     return InsecureClient(HDFS_WEB_URL, user="root")

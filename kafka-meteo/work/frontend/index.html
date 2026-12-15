@@ -80,7 +80,7 @@ async function refresh() {
   if (!city) return;
   const data = await getJson(`/api/city?country=${encodeURIComponent(country)}&city=${encodeURIComponent(city)}`);
 
-  // --- Temps réel ---
+  // Temps réel
   const times = data.realtime.map(r => new Date(r.event_time).toLocaleTimeString("fr-FR"));
   drawChart("tempChart", "line", times, [{ label: "Température", data: data.realtime.map(r => r.temperature), borderColor: "#d9534f" }]);
   drawChart("windChart", "line", times, [{ label: "Vent", data: data.realtime.map(r => r.windspeed), borderColor: "#337ab7" }]);
@@ -89,7 +89,7 @@ async function refresh() {
     { label: "Chaleur", data: countLevels(data.realtime, "heat_alert_level"), backgroundColor: "#d9534f" },
   ]);
 
-  // --- Records ---
+  // Records
   const r = data.records[0];
   document.getElementById("records").innerHTML = !r ? '<p class="empty">Lancer ex09 puis ex10</p>' : `
     <div class="cards">
@@ -99,7 +99,7 @@ async function refresh() {
       <div class="card"><div class="value">${r.rainiest_month_mm} mm</div><div class="label">Mois le plus pluvieux : ${r.rainiest_month}</div></div>
     </div>`;
 
-  // --- Profil saisonnier ---
+  // Profil saisonnier
   const months = data.seasonal.map(p => MONTHS[p.month - 1]);
   drawChart("seasonTempChart", "line", months, [
     { label: "Moyenne", data: data.seasonal.map(p => p.temp_mean), borderColor: "#d9534f" },
@@ -112,11 +112,11 @@ async function refresh() {
       type: "line", borderColor: "#d9534f", yAxisID: "y1" },
   ], { scales: { y: { position: "left" }, y1: { position: "right", grid: { drawOnChartArea: false } } } });
 
-  // --- Anomalies ---
+  // Anomalies
   document.getElementById("anomalies").innerHTML =
     table(data.anomalies.slice(0, 50), ["event_time", "variable", "observed_value", "expected_value", "anomaly_type"]);
 
-  // --- Code météo par pays (toutes les villes) ---
+  // Code météo par pays (toutes les villes)
   document.getElementById("weathercodes").innerHTML =
     table(await getJson("/api/weathercodes"), ["country", "weathercode", "count"]);
 }

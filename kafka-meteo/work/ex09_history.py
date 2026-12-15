@@ -1,12 +1,7 @@
-"""Exercice 9 : récupération de 10 ans de données météo horaires (API archive Open-Meteo).
+# Exercice 9 : 10 ans de météo horaire (archive Open-Meteo)
+# -> topic weather_history_raw + HDFS .../weather_history_raw/history.json
+# python ex09_history.py Paris France [--years 10]
 
-Les données brutes sont :
-  - envoyées dans le topic Kafka weather_history_raw (un message par heure)
-  - sauvegardées dans HDFS : /hdfs-data/{country}/{city}/weather_history_raw/history.json
-
-Usage : python ex09_history.py <ville> <pays> [--years 10]
-Exemple : python ex09_history.py Paris France
-"""
 import argparse
 from datetime import date, timedelta
 
@@ -69,3 +64,17 @@ if __name__ == "__main__":
     path = f"{city_dir(location['country'], location['city'])}/weather_history_raw/history.json"
     write_json_lines(path, rows)
     print(f"Sauvegardé dans HDFS : {path}")
+
+""" résultats : 
+    
+    (base) jovyan@pyspark-notebook:~/work$ python ex09_history.py Paris France
+Téléchargement 2016-12-10 -> 2026-12-08 pour Paris ...
+87624 mesures horaires reçues
+Envoyé dans le topic 'weather_history_raw'
+Sauvegardé dans HDFS : /hdfs-data/France/Paris/weather_history_raw/history.json
+(base) jovyan@pyspark-notebook:~/work$ python ex09_history.py Madrid Spain
+Téléchargement 2016-12-10 -> 2026-12-08 pour Madrid ...
+87624 mesures horaires reçues
+Envoyé dans le topic 'weather_history_raw'
+Sauvegardé dans HDFS : /hdfs-data/Spain/Madrid/weather_history_raw/history.json
+(base) jovyan@pyspark-notebook:~/work$ """

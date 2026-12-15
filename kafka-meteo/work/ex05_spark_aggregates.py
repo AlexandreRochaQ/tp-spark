@@ -1,14 +1,7 @@
-"""Exercice 5 : agrégats en temps réel sur fenêtre glissante (Spark Streaming).
+# Exercice 5 : fenêtre de 5 min glissant chaque minute, par ville/pays :
+# nb d'alertes vent, chaleur, total + temp moyenne/min/max
+# spark-submit ex05_spark_aggregates.py
 
-Fenêtre de 5 minutes qui glisse toutes les minutes sur weather_transformed.
-Pour chaque fenêtre et chaque ville/pays :
-  - nombre d'alertes vent (level_1 ou level_2)
-  - nombre d'alertes chaleur (level_1 ou level_2)
-  - nombre total d'alertes
-  - moyenne, min, max de la température
-
-Usage : spark-submit ex05_spark_aggregates.py
-"""
 from pyspark.sql import functions as F
 
 from spark_common import CHECKPOINT_DIR, WEATHER_TRANSFORMED_SCHEMA, get_spark, is_alert, read_kafka_json
@@ -58,3 +51,14 @@ query = (
 
 print(f"Agrégats sur fenêtre de {WINDOW} (glissement {SLIDE}) démarrés (Ctrl+C pour arrêter)")
 query.awaitTermination()
+
+""" résultats (j'ai pas pu capturer un rempli):
+    
+    -------------------------------------------
+Batch: 0
+-------------------------------------------
++------------+----------+-------+----+-----------+-----------+-----------+------------+--------+--------+--------+
+|window_start|window_end|country|city|nb_messages|wind_alerts|heat_alerts|total_alerts|temp_avg|temp_min|temp_max|
++------------+----------+-------+----+-----------+-----------+-----------+------------+--------+--------+--------+
++------------+----------+-------+----+-----------+-----------+-----------+------------+--------+--------+--------+
+ """

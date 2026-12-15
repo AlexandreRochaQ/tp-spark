@@ -1,15 +1,8 @@
-"""Exercice 8 : visualisation des logs météo stockés dans HDFS.
+# Exercice 8 : graphiques à partir des alerts.json de HDFS
+# (température, vent, alertes par niveau, code météo le plus fréquent par pays)
+# Images dans work/output/ex08/
+# python ex08_visualisations.py
 
-Lit tous les fichiers /hdfs-data/{country}/{city}/alerts.json et produit 4 graphiques :
-  1. évolution de la température
-  2. évolution de la vitesse du vent
-  3. nombre d'alertes vent et chaleur par niveau
-  4. code météo le plus fréquent par pays
-
-Les images sont enregistrées dans work/output/ex08/.
-
-Usage : python ex08_visualisations.py
-"""
 import os
 
 import matplotlib
@@ -93,3 +86,25 @@ if __name__ == "__main__":
     plot_over_time(data, "windspeed", "Vent (m/s)", "2_vent.png")
     plot_alerts_by_level(data)
     plot_most_frequent_weathercode(data)
+
+""" résultats : 
+    
+    (base) jovyan@pyspark-notebook:~/work$ python ex08_visualisations.py
+175 messages chargés depuis HDFS
+
+Graphique enregistré : /home/jovyan/work/output/ex08/1_temperature.png
+Graphique enregistré : /home/jovyan/work/output/ex08/2_vent.png
+Graphique enregistré : /home/jovyan/work/output/ex08/3_alertes_par_niveau.png
+          vent  chaleur
+level_0  175.0    175.0
+level_1    0.0      0.0
+level_2    0.0      0.0
+
+Graphique enregistré : /home/jovyan/work/output/ex08/4_code_meteo_par_pays.png
+Code météo le plus fréquent par pays :
+ country  weathercode  occurrences
+ France            3           61
+  Spain            0           69
+Unknown            3           45
+
+ """

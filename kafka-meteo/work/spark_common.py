@@ -1,4 +1,5 @@
-"""Fonctions Spark partagées : session, niveaux d'alerte, schéma des messages."""
+# Fonctions Spark communes : session, niveaux d'alerte, schémas
+
 import os
 
 from pyspark.sql import SparkSession
@@ -28,7 +29,7 @@ def get_spark(app_name):
     return spark
 
 
-# ---------- Niveaux d'alerte (exercice 4, réutilisés dans 11, 12 et 13) ----------
+# Niveaux d'alerte (exercice 4, réutilisés dans 11, 12 et 13)
 
 def wind_alert_level(windspeed_ms):
     """Vent en m/s : < 10 -> level_0, 10-20 -> level_1, > 20 -> level_2"""
@@ -53,7 +54,7 @@ def is_alert(level_column):
     return level_column.isin("level_1", "level_2")
 
 
-# ---------- Schémas JSON des topics ----------
+# Schémas JSON des topics
 
 # Topic weather_stream (écrit par ex03 / ex06)
 WEATHER_STREAM_SCHEMA = StructType([

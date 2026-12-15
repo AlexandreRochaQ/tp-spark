@@ -1,11 +1,6 @@
-"""Exercice 3 : producteur current_weather.
+# Exercice 3 : envoie la météo courante d'un point GPS dans weather_stream
+# python ex03_current_weather.py 48.8566 2.3522 [--interval 60]
 
-Interroge l'API Open-Meteo pour une latitude/longitude et envoie la météo
-courante dans le topic weather_stream, toutes les N secondes.
-
-Usage : python ex03_current_weather.py <latitude> <longitude> [--interval 60]
-Exemple : python ex03_current_weather.py 48.8566 2.3522
-"""
 import argparse
 import time
 
@@ -60,3 +55,10 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     run({"latitude": args.latitude, "longitude": args.longitude}, args.interval)
+
+""" résultats :
+    
+(base) jovyan@pyspark-notebook:~/work$ python ex03_current_weather.py 48.8566 2.3522 --interval 10
+Envoi de la météo de {'latitude': 48.8566, 'longitude': 2.3522} dans 'weather_stream' toutes les 10 s (Ctrl+C pour arrêter)
+Envoyé : {'latitude': 48.8566, 'longitude': 2.3522, 'time': '2026-12-15T10:45', 'temperature': 11.6, 'windspeed': 9.8, 'winddirection': 216, 'weathercode': 3}
+Envoyé : {'latitude': 48.8566, 'longitude': 2.3522, 'time': '2026-12-15T10:45', 'temperature': 11.6, 'windspeed': 9.8, 'winddirection': 216, 'weathercode': 3} """
